@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasil: Uma História para Construir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root{--gold:#e9c66d;--green:#1b805d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#233b52 0%,#0b1726 48%,#050b13 100%);color:#f4f7fb;font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#9ab9d5 1px,transparent 1px);background-size:93px 93px,147px 147px;background-position:0 0,40px 60px}
+.screen{position:relative;z-index:1;min-height:100vh;padding:calc(30px + env(safe-area-inset-top,0px)) 5vw 45px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#c5d0dc;font-size:13px;gap:10px}
+.brand{font-family:Rajdhani,sans-serif;letter-spacing:3px;font-weight:700;color:var(--gold)}
+h1{font-size:clamp(28px,4vw,48px);margin:38px 0 8px;font-weight:600;letter-spacing:-1.5px}
+.subtitle{color:#aebdcd;margin:0 0 30px}
+.campaigns{display:flex;gap:35px;align-items:center;overflow-x:auto;padding:35px 12px 30px;scrollbar-width:thin}
+.campaign{flex:0 0 190px;text-align:center;opacity:.72;transform:scale(.88);transition:.35s;border:0;background:none;color:#fff;padding:0}
+.campaign:hover,.campaign.selected{opacity:1;transform:scale(1.08)}
+.orb{width:160px;height:160px;margin:auto;border-radius:50%;border:2px solid #ffffff70;box-shadow:0 0 25px #7da6c655,inset 0 0 35px #ffffff18;position:relative;overflow:hidden}
+.orb svg{width:100%;height:100%;display:block}
+.campaign.selected .orb{border:3px solid #fff;box-shadow:0 0 0 4px #ffffff20,0 0 32px #d8eaff99}
+.campaign-name{font-weight:700;margin-top:18px;font-size:15px}
+.campaign-years{font-size:12px;color:#a9b9ca;margin-top:6px}
+.campaign-info{max-width:760px;margin:12px auto 0;text-align:center;padding:0 0 25px;background:linear-gradient(120deg,#14263a99,#0b172699);border:1px solid #ffffff20;border-radius:18px;overflow:hidden}
+.campaign-info .scene{height:150px;margin-bottom:20px}
+.campaign-info h2{margin:0 0 8px;font-family:Rajdhani,sans-serif;font-size:28px;color:var(--gold)}
+.campaign-info p{color:#c2cfdd;line-height:1.6;margin:0;padding:0 25px}
+.scene svg{width:100%;height:100%;display:block}
+.primary{border:0;border-radius:30px;padding:14px 32px;color:#07111d;font-weight:800;background:linear-gradient(110deg,#f5dc91,#c99b3c);box-shadow:0 5px 22px #d4ad4b44;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.start-area{text-align:center;margin-top:25px}
+.hint{color:#8294a8;font-size:12px;margin-top:13px}
+.hidden{display:none!important}
+#transition{position:fixed;z-index:10;inset:0;background:#030811;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#transition.show{opacity:1;pointer-events:all}
+.transition-content{text-align:center;animation:enter .9s ease both;width:100%}
+.transition-scene{width:min(620px,90vw);height:160px;margin:0 auto 20px;border-radius:16px;overflow:hidden;border:1px solid #ffffff30}
+.transition-title{font-family:Rajdhani,sans-serif;font-size:clamp(30px,6vw,60px);letter-spacing:4px;color:#f4d98e}
+.transition-line{width:0;height:3px;background:var(--gold);margin:25px auto;animation:loadline 2s ease forwards}
+.transition-sub{color:#aab8c8;letter-spacing:2px;font-size:12px}
+@keyframes enter{from{opacity:0;transform:scale(.8) translateY(30px)}to{opacity:1;transform:none}}
+@keyframes loadline{to{width:min(420px,75vw)}}
+@media(prefers-reduced-motion:reduce){.transition-content,.transition-line{animation-duration:.01s}}
+.game{max-width:1200px;margin:auto}
+.game-head{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:25px 0}
+.game-head h1{margin:0;font-family:Rajdhani,sans-serif;color:var(--gold)}
+.year{color:#c3cfdb;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:#112236d9;border:1px solid #ffffff17;border-radius:13px;padding:15px}
+.stat-label{font-size:11px;color:#a6b6c8;letter-spacing:1px}
+.stat-value{font-family:Rajdhani,sans-serif;font-size:27px;font-weight:700;margin-top:5px}
+.meter{height:6px;background:#344456;border-radius:8px;margin-top:8px;overflow:hidden}
+.meter span{display:block;height:100%;width:50%;background:var(--green);transition:width .5s}
+.progress{height:4px;background:#344456;border-radius:4px;margin:0 0 20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);transition:width .5s}
+.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.panel{background:linear-gradient(145deg,#14273b,#0c1929);border:1px solid #ffffff1c;border-radius:17px;padding:23px}
+.panel h2{font-family:Rajdhani,sans-serif;font-size:25px;margin:0 0 10px;color:#f2d68b}
+.banner{position:relative;height:150px;margin:-23px -23px 18px;border-radius:17px 17px 0 0;overflow:hidden}
+.badge{position:absolute;left:18px;bottom:12px;font-size:34px;width:60px;height:60px;display:grid;place-items:center;border-radius:16px;background:#07111dcc;border:1px solid #ffffff40}
+.event-tag{font-size:11px;color:#92b4ce;letter-spacing:2px}
+.event-title{font-size:23px;font-weight:800;margin:12px 0}
+.event-text{color:#c3cfdb;line-height:1.7;font-size:14px}
+.choices{display:grid;gap:11px;margin-top:22px}
+.choice{width:100%;text-align:left;color:#eaf0f6;background:#1b3046;border:1px solid #ffffff20;border-radius:11px;padding:15px;transition:.2s}
+.choice:hover{background:#27445d;border-color:#e9c66d;transform:translateX(3px)}
+.choice strong{display:block;margin-bottom:5px}
+.choice small{color:#aebed0;line-height:1.5}
+.side-box{padding:15px 0;border-bottom:1px solid #ffffff16}
+.side-box:last-child{border:0}
+.side-box b{display:block;margin-bottom:6px}
+.side-box p{margin:0;color:#aebdcd;font-size:13px;line-height:1.5}
+.log{max-height:180px;overflow:auto;font-size:12px;color:#aebdcd;line-height:1.7}
+.notice{padding:13px;border-radius:10px;background:#362b19;border:1px solid #8b6b31;color:#f4dca1;font-size:13px;margin-top:15px}
+.result{margin-top:18px;padding:18px;border-radius:12px;background:#0c1a28;border:1px solid #ffffff20}
+.result h3{margin:0 0 8px;color:var(--gold)}
+.result p{margin:0;color:#c2cfdd;font-size:14px;line-height:1.6}
+.result button{margin-top:15px}
+.secondary{background:#24394e;color:#e8eff7;border:1px solid #ffffff25;border-radius:25px;padding:10px 18px}
+.bottom-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:#6f8195;font-size:11px;margin-top:35px}
+.end{max-width:860px;margin:30px auto 0;background:linear-gradient(145deg,#14273b,#0c1929);border:1px solid #ffffff22;border-radius:20px;overflow:hidden}
+.end .scene{height:200px}
+.end-body{padding:28px;text-align:center}
+.end-tag{font-size:12px;letter-spacing:3px;color:#92b4ce}
+.end h2{font-family:Rajdhani,sans-serif;font-size:clamp(32px,5vw,48px);margin:10px 0;color:var(--gold)}
+.end p{color:#c8d4e0;line-height:1.7;max-width:640px;margin:10px auto}
+.score{font-family:Rajdhani,sans-serif;font-size:60px;font-weight:700;margin:6px 0 0}
+.end .stats{margin:22px 0}
+.end .log{max-height:none;text-align:left;background:#0c1a28;border-radius:12px;padding:14px;margin-top:18px}
+.end .bottom-actions{justify-content:center;margin-top:24px}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.campaign{flex-basis:155px}.orb{width:130px;height:130px}.screen{padding-left:4vw;padding-right:4vw}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<section id="menu" class="screen">
+  <div class="topline"><span class="brand">BRASIL • UMA HISTÓRIA PARA CONSTRUIR</span><span>SIMULADOR POLÍTICO</span></div>
+  <h1>Quem vai governar o Brasil?</h1>
+  <p class="subtitle">Escolha uma campanha, tome 10 decisões e descubra o final do seu governo.</p>
+  <div class="campaigns" id="campaigns"></div>
+  <div class="campaign-info">
+    <div class="scene" id="selectedScene"></div>
+    <h2 id="selectedTitle"></h2>
+    <p id="selectedDescription"></p>
+  </div>
+  <div class="start-area">
+    <button class="primary" onclick="startCampaign()">INICIAR CAMPANHA</button>
+    <div class="hint">Use o mouse ou deslize para escolher outro período histórico</div>
+  </div>
+</section>
+
+<div id="transition">
+  <div class="transition-content">
+    <div class="transition-scene" id="transitionScene"></div>
+    <div class="transition-title" id="transitionTitle">BRASIL</div>
+    <div class="transition-line"></div>
+    <div class="transition-sub">PREPARANDO SUA CAMPANHA...</div>
+  </div>
+</div>
+
+<section id="game" class="screen hidden">
+ <div class="game">
+  <div class="topline"><span class="brand">BRASIL • UMA HISTÓRIA PARA CONSTRUIR</span><button class="secondary" onclick="backToMenu()">TROCAR CAMPANHA</button></div>
+  <div class="game-head">
+    <div><h1 id="gameTitle"></h1><div class="year" id="gameYear"></div></div>
+    <div class="year" id="turnLabel"></div>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Aprovação popular</div><div class="stat-value" id="approval"></div><div class="meter"><span id="approvalBar"></span></div></div>
+    <div class="stat"><div class="stat-label">Economia</div><div class="stat-value" id="economy"></div><div class="meter"><span id="economyBar"></span></div></div>
+    <div class="stat"><div class="stat-label">Estabilidade</div><div class="stat-value" id="stability"></div><div class="meter"><span id="stabilityBar"></span></div></div>
+    <div class="stat"><div class="stat-label">Apoio no Congresso</div><div class="stat-value" id="congress"></div><div class="meter"><span id="congressBar"></span></div></div>
+  </div>
+  <div class="columns">
+    <div class="panel">
+      <div class="banner" id="banner"></div>
+      <div class="event-tag" id="eventTag"></div>
+      <div class="event-title" id="eventTitle"></div>
+      <div class="event-text" id="eventText"></div>
+      <div class="choices" id="choices"></div>
+      <div id="result" class="result hidden"></div>
+      <div id="warning" class="notice hidden"></div>
+    </div>
+    <div class="panel">
+      <h2>Situação do país</h2>
+      <div class="side-box"><b>Reação da população</b><p id="people"></p></div>
+      <div class="side-box"><b>Congresso Nacional</b><p id="congressText"></p></div>
+      <div class="side-box"><b>Desafio do mandato</b><p id="objective">Chegue ao fim das 10 decisões mantendo aprovação, economia e estabilidade. Se a aprovação ou a estabilidade zerarem, o governo cai antes.</p></div>
+      <div class="side-box"><b>Histórico do governo</b><div class="log" id="log"></div></div>
+      <div class="bottom-actions"><button class="secondary" onclick="showStatus()">RELATÓRIO DO GOVERNO</button></div>
+    </div>
+  </div>
+  <footer>LOPES • ERICK • CAIO SAMURAI</footer>
+ </div>
+</section>
+
+<section id="ending" class="screen hidden">
+  <div class="topline"><span class="brand">BRASIL • UMA HISTÓRIA PARA CONSTRUIR</span><span>FIM DO MANDATO</span></div>
+  <div class="end" id="endBox"></div>
+  <footer>LOPES • ERICK • CAIO SAMURAI</footer>
+</section>
+
+<script>
+const TOTAL=10;
+const NAMES=["Aprovação popular","Economia","Estabilidade","Apoio no Congresso"];
+const campaigns = [
+ {name:"Brasil Colônia",years:"1500–1822",icon:"⛵",desc:"Administre a colônia, a produção, os conflitos de interesses e a relação com Portugal.",year:1500,approval:48,economy:38,stability:55,congress:15,ic:["⛵","🍬","🛡️","⛏️","⚖️"],epi:"Sua gestão deixou marcas na formação da colônia que seria, mais tarde, o Brasil independente.",events:[
+  ["A chegada dos portugueses","A colonização começa. A Coroa portuguesa busca explorar os recursos do território, enquanto os povos indígenas já vivem aqui há milhares de anos.",["Organizar a exploração colonial","Buscar uma administração baseada em acordos"],["Aumenta a receita da Coroa, mas cresce a insatisfação local.","Pode melhorar relações locais, mas gera menos recursos imediatos."],[5,-4,1,0],[0,2,4,0]],
+  ["A economia do açúcar","A produção açucareira ganha importância. Grandes proprietários pedem apoio e infraestrutura.",["Concentrar investimentos nos engenhos","Diversificar a produção local"],["A produção cresce, mas a riqueza fica concentrada.","Novas atividades surgem, mas os resultados demoram."],[4,-3,0,2],[2,3,1,1]],
+  ["Conflitos e invasões","Disputas europeias ameaçam áreas da colônia. A defesa do território exige recursos.",["Investir na defesa e nas fortificações","Negociar acordos para reduzir conflitos"],["A defesa melhora, mas os gastos pesam.","A tensão diminui em algumas regiões, mas há críticas."],[-2,2,5,1],[2,0,4,3]],
+  ["A mineração","A descoberta de ouro transforma a economia e aumenta o interesse da Coroa em cobrar impostos.",["Aumentar a fiscalização e os tributos","Permitir maior circulação da riqueza na colônia"],["A arrecadação cresce e a população reclama dos impostos.","A atividade econômica ganha fôlego, mas a Coroa recebe menos."],[-5,5,-2,2],[4,3,-1,1]],
+  ["A Inconfidência Mineira","Ideias de autonomia e críticas à cobrança de impostos circulam entre setores da população.",["Reprimir os movimentos de contestação","Abrir diálogo sobre mudanças administrativas"],["A autoridade se impõe, mas aumenta o descontentamento.","O diálogo reduz tensões, mas setores da Coroa resistem."],[-6,1,-3,0],[2,0,2,2]]
+ ]},
+ {name:"Independência e Império",years:"1822–1889",icon:"👑",desc:"Construa o novo Estado, enfrente disputas políticas e decida os rumos do Império.",year:1822,approval:55,economy:45,stability:48,congress:45,ic:["🇧🇷","📜","💰","🌊","⛓️"],epi:"O Império que você conduziu moldou as instituições do país e deixou debates que ecoam até hoje.",events:[
+  ["A Independência","O Brasil rompe politicamente com Portugal, mas precisa organizar suas instituições e garantir reconhecimento externo.",["Priorizar a unidade do território","Dar maior autonomia às províncias"],["A centralização fortalece o governo, mas desagrada lideranças regionais.","As províncias ganham espaço, mas a unidade fica mais difícil."],[-2,2,4,2],[3,1,-2,3]],
+  ["A Constituição de 1824","O país precisa definir regras para o funcionamento do Estado. Há disputa sobre o poder do imperador e a participação política.",["Manter forte poder central","Ampliar o espaço de representação política"],["O governo ganha controle, mas recebe críticas.","A representação cresce, mas as decisões ficam mais difíceis."],[-4,1,2,3],[2,0,0,2]],
+  ["Crise econômica","A arrecadação é limitada e as despesas do Estado aumentam.",["Reduzir gastos públicos","Estimular comércio e produção"],["As contas melhoram, mas serviços sofrem cortes.","A economia pode crescer, mas os resultados levam tempo."],[-4,3,1,0],[1,2,0,1]],
+  ["Pressão pelo fim do tráfico","A pressão internacional contra o tráfico de pessoas escravizadas aumenta. O tema divide interesses econômicos e políticos.",["Aprovar medidas graduais contra o tráfico","Adiar mudanças para evitar conflito com grandes proprietários"],["A medida gera resistência, mas muda o rumo da política.","A tensão imediata diminui, mas a pressão aumenta."],[2,-1,1,2],[-3,2,-2,-3]],
+  ["Abolição da escravidão","O movimento abolicionista ganha força e a escravidão é cada vez mais contestada.",["Abolir a escravidão e planejar inclusão social","Adiar a decisão"],["A mudança é histórica, mas exige políticas de integração e trabalho.","A insatisfação cresce e o governo perde legitimidade."],[8,-2,2,-2],[-4,1,-5,-6]]
+ ]},
+ {name:"Primeira República",years:"1889–1930",icon:"🏛️",desc:"Governe uma república marcada por disputas regionais, mudanças sociais e economia agroexportadora.",year:1889,approval:48,economy:50,stability:45,congress:50,ic:["🏛️","☕","🏙️","✊","📉"],epi:"A república que você governou equilibrou elites regionais, cidades em crescimento e uma economia dependente do café.",events:[
+  ["A organização da República","O novo regime precisa construir instituições e estabelecer relações entre governo federal e estados.",["Fortalecer o governo federal","Dar mais autonomia aos estados"],["O governo central ganha força, mas há resistência regional.","As elites estaduais ganham influência e o poder fica fragmentado."],[-2,1,3,2],[2,1,-1,2]],
+  ["A política do café","A economia depende muito das exportações de café e oscila conforme o mercado externo.",["Apoiar os produtores de café","Investir em outras atividades econômicas"],["Os grandes produtores ficam satisfeitos, mas a dependência continua.","A diversificação é lenta, mas pode reduzir riscos."],[-2,4,1,3],[-2,2,0,1]],
+  ["Urbanização e trabalho","As cidades crescem e trabalhadores reivindicam melhores condições.",["Criar regras trabalhistas","Priorizar os interesses dos empresários"],["Trabalhadores apoiam, mas empresários criticam custos.","Empresários apoiam, mas cresce a insatisfação trabalhista."],[5,1,-1,-2],[-3,2,1,2]],
+  ["Reivindicações sociais","Movimentos sociais e conflitos no campo revelam desigualdades e problemas de acesso à terra.",["Investir em serviços e negociação","Manter a política de repressão"],["A negociação reduz tensões, mas exige recursos.","O controle pode ser imediato, mas a insatisfação aumenta."],[4,-2,2,1],[-2,1,-4,-2]],
+  ["Crise de 1929","A crise internacional reduz exportações e atinge a economia brasileira.",["Apoiar setores afetados e buscar diversificação","Proteger principalmente o setor cafeeiro"],["O governo gasta mais, mas tenta reduzir o impacto social.","Parte da economia é protegida, mas a dependência permanece."],[2,-5,1,0],[1,2,-2,1]]
+ ]},
+ {name:"Era Vargas",years:"1930–1945",icon:"🏭",desc:"Enfrente industrialização, direitos trabalhistas, centralização política e pressões internacionais.",year:1930,approval:53,economy:47,stability:52,congress:42,ic:["🏛️","🏭","👷","⚔️","🌍"],epi:"Seu período de governo acelerou a industrialização e redesenhou a relação entre Estado e trabalhadores.",events:[
+  ["Um novo governo","A mudança de poder em 1930 abre uma fase de reorganização do Estado.",["Centralizar decisões no governo federal","Negociar maior participação dos estados"],["A administração ganha coordenação, mas há resistência.","O acordo amplia apoio, mas torna decisões mais lentas."],[-3,2,3,1],[2,1,-1,2]],
+  ["Industrialização","O país busca reduzir a dependência de produtos importados e ampliar a produção nacional.",["Investir em indústria de base","Apoiar principalmente o setor agrícola"],["A indústria recebe impulso, mas exige grandes investimentos.","O campo ganha apoio, mas a industrialização avança mais devagar."],[2,5,1,2],[1,2,1,1]],
+  ["Direitos trabalhistas","Trabalhadores urbanos pressionam por regras e proteção no trabalho.",["Ampliar direitos e fiscalização","Adotar mudanças mais limitadas"],["Trabalhadores apoiam, mas parte dos empresários reclama.","O custo político é menor agora, mas as reivindicações continuam."],[6,-2,1,-1],[-3,1,1,0]],
+  ["Tensões políticas","O país enfrenta disputas entre diferentes grupos políticos e propostas de organização do Estado.",["Buscar acordos entre grupos","Concentrar ainda mais o poder"],["O diálogo reduz tensões, mas exige concessões.","O governo controla mais decisões, mas perde apoio de opositores."],[2,0,2,3],[0,1,-3,-3]],
+  ["O mundo em guerra","A Segunda Guerra Mundial muda as relações internacionais e cria desafios econômicos e diplomáticos.",["Aproximar-se dos Aliados","Manter postura diplomática cautelosa"],["A aproximação traz oportunidades, mas também compromissos.","A cautela evita compromissos imediatos, mas limita alianças."],[1,3,1,2],[1,1,0,1]]
+ ]},
+ {name:"Ditadura Militar",years:"1964–1985",icon:"📻",desc:"Atravesse um período autoritário, com censura, restrições políticas, crescimento econômico e crise da dívida.",year:1964,approval:42,economy:50,stability:55,congress:25,ic:["📻","🏗️","🏘️","🛢️","🕊️"],epi:"Você atravessou um período de restrições políticas e grandes obras, até a pressão pela volta da democracia.",events:[
+  ["O regime autoritário","O país vive uma ruptura democrática. Instituições e direitos políticos são restringidos.",["Buscar abertura institucional e diálogo","Manter o controle autoritário"],["O diálogo enfrenta resistência de setores do regime.","O controle é mantido, mas a legitimidade fica comprometida."],[5,-1,1,4],[-2,1,-4,-3]],
+  ["Crescimento econômico","O governo busca acelerar obras, indústria e infraestrutura.",["Priorizar grandes projetos de infraestrutura","Investir mais em serviços públicos"],["Obras avançam, mas os custos e a dívida aumentam.","Serviços recebem recursos, mas obras estratégicas demoram."],[1,4,1,0],[1,2,0,1]],
+  ["Desigualdade social","O crescimento econômico não beneficia todos da mesma forma e as diferenças sociais persistem.",["Ampliar políticas sociais","Priorizar o crescimento econômico"],["A população de baixa renda é beneficiada, mas há pressão fiscal.","A produção pode crescer, mas a desigualdade continua."],[5,-2,0,0],[-2,2,0,1]],
+  ["Crise do petróleo e dívida","Choques externos e endividamento pressionam a economia.",["Controlar gastos e negociar a dívida","Manter investimentos elevados"],["Ajustes são impopulares, mas podem aliviar as contas.","O investimento continua, mas a dívida pode piorar."],[-5,3,1,1],[2,1,-1,0]],
+  ["A abertura política","A sociedade pressiona por mais participação e retorno das instituições democráticas.",["Ampliar a abertura e as liberdades políticas","Adiar a transição"],["A mudança recebe apoio social, mas enfrenta resistência.","O adiamento aumenta a insatisfação e o isolamento político."],[7,-1,3,4],[-3,0,-5,-4]]
+ ]},
+ {name:"Nova República",years:"1985–2010",icon:"🗳️",desc:"Reconstrua a democracia, enfrente inflação, reformas, desigualdade e mudanças econômicas.",year:1985,approval:52,economy:40,stability:58,congress:48,ic:["🗳️","💱","📑","🤝","🌐"],epi:"Seu governo ajudou a consolidar a democracia, enfrentando inflação, reformas e desigualdade.",events:[
+  ["Redemocratização","O país retoma o governo civil e precisa fortalecer as instituições democráticas.",["Priorizar instituições e participação","Priorizar estabilidade econômica imediata"],["A democracia ganha espaço, mas reformas podem demorar.","A economia recebe atenção, mas a participação precisa avançar."],[5,1,3,2],[1,0,1,1]],
+  ["Inflação elevada","A alta dos preços reduz o poder de compra e preocupa famílias e empresas.",["Adotar um plano de estabilização","Aumentar gastos para estimular a economia"],["A estabilização pode funcionar, mas exige ajustes difíceis.","O consumo recebe impulso, mas a inflação pode piorar."],[-4,5,1,1],[2,-2,0,1]],
+  ["Reformas econômicas","O governo discute mudanças para modernizar a economia e as contas públicas.",["Negociar reformas com o Congresso","Tentar mudanças rápidas"],["O processo é lento, mas amplia a chance de aprovação.","A decisão é rápida, mas pode gerar resistência."],[-2,3,1,5],[1,1,0,1]],
+  ["Desigualdade e pobreza","A população cobra melhorias em educação, saúde, renda e oportunidades.",["Ampliar programas sociais","Concentrar recursos em obras e crescimento"],["A população vulnerável recebe apoio, mas o orçamento fica pressionado.","Obras podem gerar empregos, mas os resultados sociais demoram."],[6,-2,1,0],[-2,1,0,1]],
+  ["Crise internacional","Uma crise financeira global afeta crédito, comércio e investimentos.",["Adotar medidas para proteger empregos","Reduzir gastos para preservar as contas"],["A economia recebe apoio, mas o déficit pode crescer.","As contas ficam mais controladas, mas o desemprego pode subir."],[3,-3,1,0],[1,2,0,1]]
+ ]},
+ {name:"Brasil Atual",years:"2011–hoje",icon:"🇧🇷",desc:"Governe o Brasil contemporâneo, com desafios de orçamento, serviços públicos, Congresso e opinião pública.",year:2026,approval:55,economy:52,stability:58,congress:48,ic:["💼","🛒","🏛️","🏥","🌧️"],epi:"Seu mandato lidou com orçamento apertado, Congresso dividido e uma população que cobra resultados.",events:[
+  ["Orçamento público","O governo precisa definir prioridades para o orçamento. Diferentes setores cobram mais recursos.",["Priorizar saúde e educação","Priorizar infraestrutura e investimentos"],["Serviços essenciais recebem mais recursos, mas obras podem atrasar.","Investimentos podem gerar atividade econômica, mas serviços cobram atenção."],[4,-2,1,1],[1,2,0,1]],
+  ["Inflação e custo de vida","Famílias reclamam do preço dos alimentos, transporte e moradia.",["Adotar medidas para aliviar o custo de vida","Priorizar o controle das contas públicas"],["A população pode sentir alívio, mas há custo para o orçamento.","As contas ficam mais protegidas, mas o alívio demora."],[5,-2,1,0],[1,2,0,1]],
+  ["Congresso dividido","O governo precisa negociar projetos com parlamentares de diferentes partidos.",["Negociar uma base ampla","Manter uma posição mais independente"],["A aprovação de projetos fica mais provável, mas exige concessões.","O governo preserva autonomia, mas pode perder votações."],[1,0,0,6],[0,1,-1,-2]],
+  ["Crise nos serviços públicos","A população cobra melhorias em hospitais, escolas e transporte.",["Aumentar investimentos nos serviços","Fazer uma reforma de gestão antes de ampliar gastos"],["A população pode aprovar, mas o orçamento fica pressionado.","A eficiência pode melhorar, mas os resultados não são imediatos."],[5,-3,1,0],[1,1,0,1]],
+  ["Desastre climático","Eventos extremos afetam cidades, estradas, produção e famílias.",["Mobilizar recursos para prevenção e reconstrução","Concentrar recursos apenas nas áreas mais atingidas"],["A prevenção reduz riscos futuros, mas custa caro.","A resposta imediata ajuda áreas críticas, mas outros locais ficam vulneráveis."],[4,-4,2,1],[1,1,0,1]]
+ ]}
+];
+
+const recurring=[
+ ["Pressão por saúde","Hospitais e unidades de saúde pedem mais recursos. A população cobra atendimento melhor.",["Reforçar o financiamento da saúde","Reorganizar gastos e gestão"],[[5,-3,1,0],[-1,2,0,1]],"🏥"],
+ ["Reclamações sobre impostos","Empresas e famílias criticam a carga tributária. O governo precisa decidir como agir.",["Reduzir alguns impostos","Manter a arrecadação e melhorar serviços"],[[3,-4,0,-1],[-2,2,1,1]],"💸"],
+ ["Desemprego em alta","Indicadores de emprego preocupam trabalhadores e setores produtivos.",["Criar incentivos à contratação","Investir em qualificação profissional"],[[3,-2,1,1],[2,-1,1,0]],"👷"],
+ ["Greve e mobilização","Uma categoria de trabalhadores anuncia mobilização por melhores condições.",["Abrir negociação com representantes","Manter a proposta original do governo"],[[3,-1,1,1],[-4,1,-2,-1]],"📢"],
+ ["Projeto travado","Uma proposta importante enfrenta resistência no Congresso.",["Negociar alterações no projeto","Retirar a proposta e buscar outra saída"],[[1,-1,0,5],[-1,0,1,1]],"📜"],
+ ["Queda na atividade econômica","Comércio e indústria registram dificuldades. Cresce a cobrança por medidas.",["Estimular a economia","Reduzir despesas e aguardar recuperação"],[[2,-3,0,0],[-3,3,1,-1]],"📉"],
+ ["Cobrança por segurança","A população pede políticas de segurança e prevenção.",["Investir em prevenção e estrutura","Reforçar a coordenação entre órgãos"],[[3,-2,1,0],[1,-1,2,1]],"🛡️"],
+ ["Educação em debate","Professores, estudantes e famílias cobram melhorias na educação.",["Ampliar investimentos nas escolas","Priorizar formação e avaliação de resultados"],[[4,-3,1,0],[2,-1,1,1]],"📚"]
+];
+
+/* ---------- Imagens (SVG embutido) ---------- */
+const PAL=[["#f6b36a","#3a6f95","#fff0b8","#1d4e6b"],["#f2d58a","#4d7a8c","#fff6d0","#2d5a3d"],["#c9e0a8","#5d8fa0","#fff3c0","#3c6e3a"],["#e9a65f","#44566a","#ffe2a0","#2b2f36"],["#d98a5e","#2a3b52","#ffd9a8","#1d2630"],["#8fc7d6","#2f6a74","#fff6cc","#2c6a45"],["#7fd0b0","#1c3852","#fff3b0","#1b3b33"]];
+function motif(i){
+ const r=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join("");
+ switch(i){
+  case 0:return `<path d="M300 150h220l-30 26H330z" fill="#5a3a22"/><rect x="405" y="62" width="4" height="90" fill="#3b2614"/><path d="M409 68l62 70h-62z" fill="#f1e6c8"/><path d="M401 80l-52 58h52z" fill="#e4d4a8"/><path d="M409 62l20 6-20 6z" fill="#c8362c"/><path d="M330 150h160" stroke="#c8362c" stroke-width="3"/>`;
+  case 1:return `<rect x="290" y="112" width="220" height="56" fill="#e8dcc0"/>${r(6,k=>`<rect x="${302+k*36}" y="120" width="8" height="48" fill="#f8f1da"/>`)}<path d="M355 112a45 45 0 0 1 90 0z" fill="#c9a24a"/><rect x="398" y="52" width="4" height="22" fill="#8a6a22"/><path d="M402 52l20 6-20 6z" fill="#1b805d"/><path d="M280 112h240l-20-14H300z" fill="#b99a54"/>`;
+  case 2:return r(12,k=>`<ellipse cx="${60+k*62}" cy="${168-(k%3)*6}" rx="28" ry="12" fill="#2f6b3f"/>`)+`<rect x="330" y="118" width="130" height="50" fill="#f0e6cc"/><path d="M320 120l75-34 75 34z" fill="#a8452f"/><rect x="380" y="140" width="22" height="28" fill="#6b4a2a"/><rect x="345" y="132" width="18" height="16" fill="#9ec3d6"/><rect x="420" y="132" width="18" height="16" fill="#9ec3d6"/>`;
+  case 3:return `<rect x="250" y="112" width="290" height="58" fill="#3a3f47"/>${r(4,k=>`<rect x="${275+k*60}" y="62" width="18" height="52" fill="#51565f"/><circle cx="${284+k*60}" cy="${50-(k%2)*6}" r="${14+k*2}" fill="#cfd4d8" opacity=".55"/>`)}${r(8,k=>`<rect x="${264+k*33}" y="130" width="14" height="14" fill="#ffd36e"/>`)}`;
+  case 4:return `<path d="M400 36L368 166M400 36L432 166M383 96h34M376 130h48" stroke="#e6e3d6" stroke-width="3" fill="none"/><path d="M430 52a30 30 0 0 1 0 40M444 44a46 46 0 0 1 0 56M370 52a30 30 0 0 0 0 40" stroke="#ffd9a8" stroke-width="2.5" fill="none"/>${r(7,k=>`<rect x="${130+k*34}" y="${130-(k%3)*10}" width="26" height="${40+(k%3)*10}" fill="#2f3b4a"/>`)}${r(7,k=>`<rect x="${470+k*34}" y="${126-(k%2)*14}" width="26" height="${44+(k%2)*14}" fill="#2f3b4a"/>`)}`;
+  case 5:return `<rect x="285" y="150" width="230" height="18" fill="#e9e5da"/><rect x="372" y="80" width="22" height="72" fill="#f1eee4"/><rect x="406" y="80" width="22" height="72" fill="#f1eee4"/><path d="M300 150a38 26 0 0 1 72 0z" fill="#f6f3ea"/><path d="M430 128h72a36 22 0 0 1-72 0z" fill="#f6f3ea"/><rect x="290" y="168" width="220" height="3" fill="#9ec3d6" opacity=".6"/>`;
+  default:return r(14,k=>{const h=50+((k*37)%70);return `<rect x="${70+k*48}" y="${168-h}" width="36" height="${h}" fill="${k%3?"#243f58":"#2d4f6b"}"/>${r(3,j=>`<rect x="${78+k*48}" y="${178-h+j*18}" width="8" height="8" fill="#ffe08a" opacity=".8"/>`)}`})+`<path d="M385 168V70h30v98z" fill="#1c3852" stroke="#e9c66d" stroke-width="2"/>`;
+ }
+}
+function scene(i){
+ const p=PAL[i];
+ return `<svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração da época"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="800" height="200" fill="url(#g${i})"/><circle cx="620" cy="70" r="34" fill="${p[2]}" opacity=".9"/><path d="M0 150Q200 128 400 150T800 146V200H0z" fill="${p[3]}" opacity=".55"/><rect y="168" width="800" height="32" fill="${p[3]}"/>${motif(i)}</svg>`;
+}
+function orb(i){
+ return `<div class="orb">${scene(i).replace('preserveAspectRatio="xMidYMid slice"','viewBox="260 20 280 180" preserveAspectRatio="xMidYMid slice"').replace('viewBox="0 0 800 200" ','')}</div>`;
+}
+
+/* ---------- Estado ---------- */
+let selected=6,state=null,eventIndex=0,turn=1,currentEvents=[],logLines=[];
+
+function renderCampaigns(){
+ const area=document.getElementById("campaigns");area.innerHTML="";
+ campaigns.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="campaign"+(i===selected?" selected":"");
+  b.innerHTML=`${orb(i)}<div class="campaign-name">${c.name}</div><div class="campaign-years">${c.years}</div>`;
+  b.onclick=()=>{selected=i;renderCampaigns();};
+  area.appendChild(b);
+ });
+ const c=campaigns[selected];
+ document.getElementById("selectedScene").innerHTML=scene(selected);
+ document.getElementById("selectedTitle").textContent=c.name;
+ document.getElementById("selectedDescription").textContent=c.desc;
+}
+function startCampaign(){
+ const c=campaigns[selected];
+ state={name:c.name,years:c.years,idx:selected,approval:c.approval,economy:c.economy,stability:c.stability,congress:c.congress,year:c.year,decisions:0};
+ currentEvents=c.events.map(e=>[e[0],e[1],e[2],e[3],[e[4],e[5]]]);
+ eventIndex=0;turn=1;logLines=["O governo começou. A população observa suas primeiras decisões."];
+ document.getElementById("transitionScene").innerHTML=scene(selected);
+ document.getElementById("transitionTitle").textContent=c.name.toUpperCase();
+ const t=document.getElementById("transition");t.classList.add("show");
+ setTimeout(()=>{
+  ["menu","ending"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById("game").classList.remove("hidden");
+  t.classList.remove("show");
+  renderGame();window.scrollTo(0,0);
+ },2300);
+}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function paint(){
+ [["approval","approvalBar",state.approval],["economy","economyBar",state.economy],["stability","stabilityBar",state.stability],["congress","congressBar",state.congress]].forEach(([id,bar,v])=>{
+  document.getElementById(id).textContent=v+(id==="approval"||id==="congress"?"%":"/100");
+  document.getElementById(bar).style.width=v+"%";
+ });
+ document.getElementById("gameTitle").textContent=state.name;
+ document.getElementById("gameYear").textContent="Ano "+state.year+" • Governo em andamento";
+ document.getElementById("turnLabel").textContent="DECISÃO "+Math.min(turn,TOTAL)+" DE "+TOTAL;
+ document.getElementById("progressBar").style.width=(state.decisions/TOTAL*100)+"%";
+ document.getElementById("people").textContent=state.approval>=70?"A população demonstra forte apoio ao governo.":state.approval>=50?"A população está dividida: há apoio, mas também cobranças.":state.approval>=30?"A insatisfação cresce e manifestações podem acontecer.":"A rejeição é muito alta. O governo enfrenta uma grave crise de popularidade.";
+ document.getElementById("congressText").textContent=state.congress>=70?"Boa articulação: o Congresso tende a apoiar seus projetos.":state.congress>=45?"Apoio instável: cada proposta exigirá negociação.":"Base fraca: projetos importantes podem ser barrados.";
+ document.getElementById("log").innerHTML=logLines.slice(-9).reverse().map(x=>"• "+x).join("<br>");
+}
+function renderGame(){
+ paint();
+ const e=currentEvents[eventIndex],c=campaigns[state.idx];
+ const icon=e[5]||c.ic[eventIndex]||c.icon;
+ document.getElementById("banner").innerHTML=scene(state.idx)+`<span class="badge">${icon}</span>`;
+ document.getElementById("eventTag").textContent=eventIndex<c.events.length?"EVENTO HISTÓRICO":"DESAFIO DE GOVERNO";
+ document.getElementById("eventTitle").textContent=e[0];
+ document.getElementById("eventText").textContent=e[1];
+ const choices=document.getElementById("choices");choices.innerHTML="";
+ e[2].forEach((choice,i)=>{
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML=`<strong>${i+1}. ${choice}</strong><small>${e[3][i]}</small>`;
+  b.onclick=()=>makeDecision(i);choices.appendChild(b);
+ });
+ document.getElementById("result").classList.add("hidden");
+ const w=document.getElementById("warning");
+ if(state.approval<25||state.stability<20){
+  w.textContent="CRISE DE GOVERNO: a rejeição ou a instabilidade chegou a um nível perigoso. Uma nova decisão difícil pode agravar a situação.";w.classList.remove("hidden");
+ }else w.classList.add("hidden");
+}
+function makeDecision(i){
+ const e=currentEvents[eventIndex],d=e[4][i];
+ state.approval=clamp(state.approval+d[0]);
+ state.economy=clamp(state.economy+d[1]);
+ state.stability=clamp(state.stability+d[2]);
+ state.congress=clamp(state.congress+d[3]);
+ state.decisions++;
+ const end=state.years.split("–")[1];
+ state.year+=state.name==="Brasil Atual"?1:Math.max(1,Math.round((Number(end)-state.year)/Math.max(1,TOTAL-state.decisions+1)));
+ const reaction=state.approval>=65?"A decisão foi bem recebida por boa parte da população.":state.approval>=45?"A reação foi dividida: alguns apoiam, outros criticam.":"A medida provocou forte insatisfação popular.";
+ logLines.push(e[0]+": "+e[2][i]+". "+reaction);
+ eventIndex++;turn++;
+ if(state.decisions<TOTAL&&eventIndex>=currentEvents.length)currentEvents.push(makeRecurring());
+ const last=state.decisions>=TOTAL;
+ document.getElementById("result").innerHTML=`<h3>Consequências da decisão</h3><p>${e[3][i]} ${reaction}</p><button class="primary" onclick="continueGame()">${last?"VER O FINAL DO GOVERNO":"CONTINUAR GOVERNO"}</button>`;
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("eventTitle").textContent="Decisão registrada";
+ document.getElementById("eventText").textContent="As consequências já foram aplicadas aos indicadores do país.";
+ paint();
+}
+function makeRecurring(){
+ const r=recurring[Math.floor(Math.random()*recurring.length)];
+ return [r[0],r[1],r[2],["A escolha pode melhorar a situação, mas exige recursos e pode gerar críticas.","A alternativa tem vantagens e custos políticos."],r[3],r[4]];
+}
+function continueGame(){
+ if(state.approval<=5||state.stability<=5)return showEnding(true);
+ if(state.decisions>=TOTAL)return showEnding(false);
+ renderGame();
+}
+function showEnding(collapsed){
+ const s=state,c=campaigns[s.idx],v=[s.approval,s.economy,s.stability,s.congress];
+ const score=Math.round(v.reduce((a,b)=>a+b,0)/4);
+ let tag,title,text;
+ if(collapsed){tag="FIM ANTECIPADO";title="Governo em colapso";text="A combinação de rejeição popular e instabilidade tornou o governo insustentável. Seu mandato terminou antes do previsto.";}
+ else if(score>=70){tag="FINAL";title="Governo Histórico";text="Seu mandato terminou com o país forte e a população satisfeita. "+c.epi+" Os historiadores vão lembrar dessa gestão como um marco.";}
+ else if(score>=55){tag="FINAL";title="Governo Respeitado";text="Você entregou um mandato sólido, com acertos e concessões. "+c.epi;}
+ else if(score>=40){tag="FINAL";title="Governo Contestado";text="O mandato chegou ao fim em meio a divisões e críticas. "+c.epi+" O balanço é misto, e o julgamento ficou para o futuro.";}
+ else{tag="FINAL";title="Governo Frágil";text="O mandato terminou com o país em dificuldades e pouca confiança nas instituições. "+c.epi;}
+ const hi=v.indexOf(Math.max(...v)),lo=v.indexOf(Math.min(...v));
+ document.getElementById("endBox").innerHTML=`<div class="scene">${scene(s.idx)}</div><div class="end-body">
+  <div class="end-tag">${tag} • ${c.name.toUpperCase()} • ${s.decisions} DECISÕES</div>
+  <h2>${title}</h2><div class="score">${score}<small style="font-size:20px;color:#9aaabd">/100</small></div>
+  <p>${text}</p>
+  <p>Ponto forte: <b>${NAMES[hi]}</b> (${v[hi]}). Ponto fraco: <b>${NAMES[lo]}</b> (${v[lo]}).</p>
+  <div class="stats">${v.map((x,k)=>`<div class="stat"><div class="stat-label">${NAMES[k]}</div><div class="stat-value">${x}${k%3===0?"%":""}</div><div class="meter"><span style="width:${x}%"></span></div></div>`).join("")}</div>
+  <div class="log">${logLines.map(x=>"• "+x).join("<br>")}</div>
+  <div class="bottom-actions"><button class="primary" onclick="selected=${s.idx};startCampaign()">JOGAR NOVAMENTE</button><button class="secondary" onclick="backToMenu()">ESCOLHER OUTRA CAMPANHA</button></div>
+ </div>`;
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("ending").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function showStatus(){
+ alert("RELATÓRIO DO GOVERNO\n\nAprovação popular: "+state.approval+"%\nEconomia: "+state.economy+"/100\nEstabilidade: "+state.stability+"/100\nApoio no Congresso: "+state.congress+"%\nDecisões tomadas: "+state.decisions+" de "+TOTAL+"\nAno atual: "+state.year);
+}
+function backToMenu(){
+ ["game","ending"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById("menu").classList.remove("hidden");
+ renderCampaigns();
+}
+renderCampaigns();
+</script>
+</body>
+</html>
